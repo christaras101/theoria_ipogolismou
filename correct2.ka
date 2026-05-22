@@ -1,0 +1,55 @@
+-- File: correct2.ka
+-- Showcasing Array Comprehension Type 2, while loops, if/else, and logical operators
+
+const SIZE = 5: int;
+
+fun main():
+    i, count: int;
+    data[5]: int;
+    is_valid: bool;
+
+    -- Initialize the array
+    data[0] = -5;
+    data[1] = 10;
+    data[2] = 0;
+    data[3] = 20;
+    data[4] = -3;
+
+    writeText("--- Original Array ---\n");
+    for i in [0: SIZE-1]:
+        writeInt(data[i]);
+        writeText("\n");
+    rof;
+
+    -- Array Comprehension Type 2: Iterate over 'data' and multiply by 2
+    -- This will automatically declare and dynamically allocate the 'doubled' array in C
+    doubled <- [ elm * 2 for elm: int in data of SIZE ] : int;
+
+    writeText("\n--- Processing Doubled Array ---\n");
+    i = 0;
+    count = 0;
+
+    -- While loop and if/else evaluating logical operators
+    while (i < SIZE):
+        
+        -- Testing boolean logic and relational operators
+        is_valid = (doubled[i] > 0) and not (doubled[i] >= 40);
+        
+        if (is_valid == True):
+            writeText("Valid positive (less than 40): ");
+            writeInt(doubled[i]);
+            writeText("\n");
+            count += 1;
+        else:
+            writeText("Ignored or too large: ");
+            writeInt(doubled[i]);
+            writeText("\n");
+        fi;
+        
+        i += 1;
+    od;
+
+    writeText("\nTotal valid numbers found: ");
+    writeInt(count);
+    writeText("\n");
+nuf;

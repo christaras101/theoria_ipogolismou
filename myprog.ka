@@ -1,0 +1,34 @@
+@def PI 3.14159
+
+record Circle:
+    #radius: real;
+    #x, #y: real;
+
+    fun setLocation(newX: real, newY: real):
+        #x = newX;
+        #y = newY;
+    nuf;
+
+    fun getArea() -> real:
+        return PI * (#radius ** 2.0);
+    nuf;
+drocer;
+
+const MAX_CIRCLES = 5: int;
+
+fun main():
+    i: int;
+    myCircle: Circle;
+    
+    myCircle.radius = 10.0;
+    myCircle.setLocation(0.0, 5.0);
+    
+    -- Array comprehension automatically declares and creates 'areas'
+    areas <- [ myCircle.getArea() * elm for elm: MAX_CIRCLES ] : real;
+    
+    writeText("Generated Circle Areas:\n");
+    for i in [0: MAX_CIRCLES-1]:
+        writeReal(areas[i]);
+        writeText("\n");
+    rof;
+nuf;

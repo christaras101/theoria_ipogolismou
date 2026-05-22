@@ -1,0 +1,14 @@
+# Compiled executables
+mycompiler
+phase1_lexer
+test1
+test2
+
+# Flex and Bison generated C files
+lex.yy.c
+myanalyzer.tab.c
+myanalyzer.tab.h
+myanalyzer.output
+
+# Core dumps
+core

@@ -1,0 +1,73 @@
+# COMPREHENSIVE KAPPA TEST FILE
+# This file tests every single lexical token in the Kappa language.
+
+@def MY_MACRO 42
+@def WELCOME "Testing:\t\"All Tokens\"\n"
+
+record Vector3D:
+    #x, #y, #z: real;
+    fun calculate(factor: real) -> real:
+        return (#x ** 2) + (#y ** 2) - (#z / factor);
+    nuf;
+drocer;
+
+const limit = 100: int;
+
+fun dummy_func(arr[]: int) -> bool:
+    return True;
+nuf;
+
+fun main():
+    # 1. Declarations & Types
+    i, j, k: int;
+    f1, f2: real;
+    is_valid, is_done: bool;
+    message: text;
+    arr[10]: int;
+    vec: Vector3D;
+
+    # 2. Constants & Basic Assignments
+    message = WELCOME;
+    is_valid = True;
+    is_done = False;
+    f1 = 3.14159;
+    f2 = 2.5e-4;
+    
+    # 3. Compound Assignments & Macro test
+    i = MY_MACRO;
+    i += 10;
+    i -= 5;
+    i *= 2;
+    i /= 4;
+    i %= 3;
+
+    # 4. Arithmetic Operators
+    k = (i + j - 1) * 4 / 2 % 3;
+    f1 = f2 ** 2.0;
+
+    # 5. Relational & Logical Operators
+    if (not is_done and (i < limit) or (j >= 0) and (k <= 5) or (i == j) and (i != 0)):
+        is_valid = False;
+    else:
+        is_valid = True;
+    fi;
+
+    # 6. Loops & Control Flow
+    while (is_valid):
+        break;
+    od;
+
+    for j in [0: limit: 1]:
+        continue;
+    rof;
+
+    # 7. Array Operations (Compact Arrays)
+    arr <- [elm * 2 for elm: 10] : int;
+    new_arr <- [elm + 1 for elm: int in arr of 10] : int;
+
+    # 8. Record Member Access & Function Call
+    vec.#x = 1.0;
+    f1 = vec.calculate(2.0);
+
+    return;
+nuf;
